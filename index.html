@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz de Aniversário da Thaís</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6eb;
+            background-image:
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><text x="0" y="50" font-size="40">❤</text></svg>');
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            color: #ff4d6d;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 12px;
+            background-color: #ff4d6d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .correct {
+            animation: correctEffect 0.6s ease;
+        }
+        video {
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        @keyframes correctEffect {
+            0% { transform: scale(1); background-color: #ff4d6d; }
+            50% { transform: scale(1.1); background-color: #38b000; }
+            100% { transform: scale(1); background-color: #ff4d6d; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <h1>Digite a senha</h1>
+        <input type="password" id="senha" placeholder="Senha">
+        <button onclick="verificarSenha()">Entrar</button>
+    </div>
+
+    <script>
+        const app = document.getElementById("app");
+        const senhaCorreta = "thais2025";
+
+        function verificarSenha() {
+            const senha = document.getElementById("senha").value;
+            if (senha === senhaCorreta) {
+                startQuiz();
+            } else {
+                alert("Senha incorreta ❤️");
+            }
+        }
+
+        function startQuiz() {
+            app.innerHTML = `
+                <h1>Quem é a pessoa mais incrível do mundo?</h1>
+                <button onclick="right1(this)">Thaís</button>
+                <button onclick="wrong()">Túlio</button>
+                <button onclick="wrong()">Outro</button>
+            `;
+        }
+
+        function right1(btn) {
+            btn.classList.add("correct");
+            setTimeout(() => {
+                app.innerHTML = `
+                    <h1>Quem é a melhor pessoa do mundo?</h1>
+                    <button onclick="right2(this)">Thaís</button>
+                    <button onclick="wrong()">Túlio</button>
+                    <button onclick="wrong()">Outro</button>
+                `;
+            }, 600);
+        }
+
+        function right2(btn) {
+            btn.classList.add("correct");
+            setTimeout(() => {
+                app.innerHTML = `
+                    <h1>Feliz Aniversário 🎉</h1>
+                    <video controls autoplay>
+                        <source src="video.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeo.
+                    </video>
+                `;
+            }, 600);
+        }
+
+        function wrong() {
+            alert("Resposta errada. Tente novamente.");
+        }
+    </script>
+</body>
+</html>
